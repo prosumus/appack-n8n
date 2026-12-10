@@ -1,0 +1,14 @@
+{
+	"node": "n8n-nodes-appack.appack",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Communication", "Productivity"],
+	"resources": {
+		"credentialDocumentation": [
+			{ "url": "https://github.com/prosumus/appack-n8n?tab=readme-ov-file#credentials" }
+		],
+		"primaryDocumentation": [
+			{ "url": "https://github.com/prosumus/appack-n8n?tab=readme-ov-file" }
+		]
+	}
+}

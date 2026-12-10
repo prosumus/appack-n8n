@@ -1,0 +1,69 @@
+import type {
+	IDataObject,
+	ILoadOptionsFunctions,
+	INodeListSearchResult,
+	INodePropertyOptions,
+} from 'n8n-workflow';
+import { appackGraphql } from './transport';
+import { FIND_BOOKING_RESOURCES, LIST_COMPONENT_REFERENCES, LIST_PUSH_CHANNELS } from './queries';
+
+function matches(text: string, filter?: string): boolean {
+	return !filter || text.toLowerCase().includes(filter.toLowerCase());
+}
+
+/**
+ * Lists the modules (components) of the app.
+ * TODO: verify that `ref` is the component ID the booking queries expect and
+ * filter on the resource-booking type once the enum values are known.
+ */
+export async function searchComponents(
+	this: ILoadOptionsFunctions,
+	filter?: string,
+): Promise<INodeListSearchResult> {
+	const data = await appackGraphql.call(this, LIST_COMPONENT_REFERENCES);
+	const components = (data.listComponentReferences ?? []) as IDataObject[];
+
+	return {
+		results: components
+			.map((c) => ({
+				name: `${(c.title ?? c.name ?? c.ref) as string} (${c.type as string})`,
+				value: c.ref as string,
+			}))
+			.filter((c) => matches(c.name, filter)),
+	};
+}
+
+export async function searchBookingResources(
+	this: ILoadOptionsFunctions,
+	filter?: string,
+): Promise<INodeListSearchResult> {
+	const componentId = this.getNodeParameter('componentId', undefined, {
+		extractValue: true,
+	}) as string;
+	if (!componentId) return { results: [] };
+
+	const data = await appackGraphql.call(this, FIND_BOOKING_RESOURCES, {
+		componentId,
+		activeOnly: false,
+	});
+	const resources = (data.findBookingResources ?? []) as IDataObject[];
+
+	return {
+		results: resources
+			.map((r) => ({ name: r.name as string, value: r.id as string }))
+			.filter((r) => matches(r.name, filter)),
+	};
+}
+
+export async function getPushChannels(
+	this: ILoadOptionsFunctions,
+): Promise<INodePropertyOptions[]> {
+	const data = await appackGraphql.call(this, LIST_PUSH_CHANNELS);
+	const channels = (data.listPushChannels ?? []) as IDataObject[];
+
+	return channels.map((c) => ({
+		name: c.name as string,
+		value: c.id as string,
+		description: c.description as string | undefined,
+	}));
+}
