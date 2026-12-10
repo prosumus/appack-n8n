@@ -1,11 +1,12 @@
 {
-	"name": "n8n-nodes-appack",
+	"name": "n8n-nodes-appack-3rdparty",
 	"version": "0.1.0",
-	"description": "n8n community nodes for the appack API (user profiles, push notifications, bookings)",
+	"description": "Unofficial third-party n8n community nodes for the appack API (user profiles, push notifications, bookings)",
 	"license": "MIT",
-	"homepage": "https://github.com/prosumus/appack-n8n",
+	"homepage": "https://github.com/prosumus/appack-n8n#readme",
 	"keywords": [
 		"n8n-community-node-package",
+		"n8n",
 		"appack"
 	],
 	"author": {
@@ -47,5 +48,8 @@
 	},
 	"peerDependencies": {
 		"n8n-workflow": "*"
+	},
+	"bugs": {
+		"url": "https://github.com/prosumus/appack-n8n/issues"
 	}
 }
