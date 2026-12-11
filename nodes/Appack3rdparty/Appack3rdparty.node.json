@@ -1,5 +1,5 @@
 {
-	"node": "n8n-nodes-appack-3rdparty.appackTrigger",
+	"node": "n8n-nodes-appack-3rdparty.appack3rdparty",
 	"nodeVersion": "1.0",
 	"codexVersion": "1.0",
 	"categories": ["Communication", "Productivity"],
