@@ -5,6 +5,7 @@ import type {
 	INodePropertyOptions,
 } from 'n8n-workflow';
 import { LIST_CALENDARS } from '../resources/calendar/queries';
+import { GET_CHAT_CHANNELS } from '../resources/chatChannel/queries';
 import { appackGraphql } from './transport';
 import { FIND_BOOKING_RESOURCES, LIST_COMPONENT_REFERENCES, LIST_PUSH_CHANNELS } from './queries';
 
@@ -75,6 +76,19 @@ export async function getCalendars(this: ILoadOptionsFunctions): Promise<INodePr
 
 	return calendars.map((c) => ({
 		name: c.title as string,
+		value: c.id as string,
+		description: c.description as string | undefined,
+	}));
+}
+
+export async function getChatChannels(
+	this: ILoadOptionsFunctions,
+): Promise<INodePropertyOptions[]> {
+	const data = await appackGraphql.call(this, GET_CHAT_CHANNELS);
+	const channels = (data.getChatChannels ?? []) as IDataObject[];
+
+	return channels.map((c) => ({
+		name: c.label as string,
 		value: c.id as string,
 		description: c.description as string | undefined,
 	}));

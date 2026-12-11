@@ -5,6 +5,7 @@
 - New resource **Calendar**: create, update, delete, get, list, iCal feed URL, refresh from iCal
 - New resources **Calendar Event** (create incl. series, update, delete, get, search) and **Calendar Event Registration** (register, approve, reject, cancel, list)
 - Trigger: new event **New Event Registration**
+- New resources **Chat Channel** (create, update, delete, get, list) and **Chat Message** (send, update, delete, get, list, search, pinned)
 
 ## 0.2.0
 

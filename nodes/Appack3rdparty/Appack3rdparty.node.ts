@@ -15,11 +15,14 @@ import {
 	calendarEventRegistrationDescription,
 	executeCalendarEventRegistration,
 } from './resources/calendarEventRegistration';
+import { chatChannelDescription, executeChatChannel } from './resources/chatChannel';
+import { chatMessageDescription, executeChatMessage } from './resources/chatMessage';
 import { customGraphqlDescription, executeCustomGraphql } from './resources/customGraphql';
 import { executePushNotification, pushNotificationDescription } from './resources/pushNotification';
 import { executeUserProfile, userProfileDescription } from './resources/userProfile';
 import {
 	getCalendars,
+	getChatChannels,
 	getPushChannels,
 	searchBookingResources,
 	searchComponents,
@@ -39,6 +42,8 @@ const handlers: Record<string, ResourceHandler> = {
 	calendar: executeCalendar,
 	calendarEvent: executeCalendarEvent,
 	calendarEventRegistration: executeCalendarEventRegistration,
+	chatChannel: executeChatChannel,
+	chatMessage: executeChatMessage,
 	customGraphql: executeCustomGraphql,
 };
 
@@ -73,6 +78,8 @@ export class Appack3rdparty implements INodeType {
 					{ name: 'Calendar', value: 'calendar' },
 					{ name: 'Calendar Event', value: 'calendarEvent' },
 					{ name: 'Calendar Event Registration', value: 'calendarEventRegistration' },
+					{ name: 'Chat Channel', value: 'chatChannel' },
+					{ name: 'Chat Message', value: 'chatMessage' },
 					{ name: 'Custom GraphQL', value: 'customGraphql' },
 					{ name: 'Push Notification', value: 'pushNotification' },
 					{ name: 'User Profile', value: 'userProfile' },
@@ -86,13 +93,15 @@ export class Appack3rdparty implements INodeType {
 			...calendarDescription,
 			...calendarEventDescription,
 			...calendarEventRegistrationDescription,
+			...chatChannelDescription,
+			...chatMessageDescription,
 			...customGraphqlDescription,
 		],
 	};
 
 	methods = {
 		listSearch: { searchComponents, searchBookingResources },
-		loadOptions: { getCalendars, getPushChannels },
+		loadOptions: { getCalendars, getChatChannels, getPushChannels },
 	};
 
 	async execute(this: IExecuteFunctions): Promise<INodeExecutionData[][]> {
