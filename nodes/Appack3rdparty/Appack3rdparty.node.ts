@@ -9,10 +9,16 @@ import type {
 import { NodeApiError, NodeConnectionTypes, NodeOperationError } from 'n8n-workflow';
 import { bookingDescription, executeBooking } from './resources/booking';
 import { bookingResourceDescription, executeBookingResource } from './resources/bookingResource';
+import { calendarDescription, executeCalendar } from './resources/calendar';
 import { customGraphqlDescription, executeCustomGraphql } from './resources/customGraphql';
 import { executePushNotification, pushNotificationDescription } from './resources/pushNotification';
 import { executeUserProfile, userProfileDescription } from './resources/userProfile';
-import { getPushChannels, searchBookingResources, searchComponents } from './shared/methods';
+import {
+	getCalendars,
+	getPushChannels,
+	searchBookingResources,
+	searchComponents,
+} from './shared/methods';
 
 type ResourceHandler = (
 	this: IExecuteFunctions,
@@ -25,6 +31,7 @@ const handlers: Record<string, ResourceHandler> = {
 	pushNotification: executePushNotification,
 	booking: executeBooking,
 	bookingResource: executeBookingResource,
+	calendar: executeCalendar,
 	customGraphql: executeCustomGraphql,
 };
 
@@ -41,7 +48,7 @@ export class Appack3rdparty implements INodeType {
 		group: ['transform'],
 		version: 1,
 		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
-		description: 'Consume the appack API (user profiles, push notifications, bookings)',
+		description: 'Consume the appack API',
 		defaults: { name: 'Appack (3rd-Party)' },
 		usableAsTool: true,
 		inputs: [NodeConnectionTypes.Main],
@@ -56,6 +63,7 @@ export class Appack3rdparty implements INodeType {
 				options: [
 					{ name: 'Booking', value: 'booking' },
 					{ name: 'Booking Resource', value: 'bookingResource' },
+					{ name: 'Calendar', value: 'calendar' },
 					{ name: 'Custom GraphQL', value: 'customGraphql' },
 					{ name: 'Push Notification', value: 'pushNotification' },
 					{ name: 'User Profile', value: 'userProfile' },
@@ -66,13 +74,14 @@ export class Appack3rdparty implements INodeType {
 			...pushNotificationDescription,
 			...bookingDescription,
 			...bookingResourceDescription,
+			...calendarDescription,
 			...customGraphqlDescription,
 		],
 	};
 
 	methods = {
 		listSearch: { searchComponents, searchBookingResources },
-		loadOptions: { getPushChannels },
+		loadOptions: { getCalendars, getPushChannels },
 	};
 
 	async execute(this: IExecuteFunctions): Promise<INodeExecutionData[][]> {

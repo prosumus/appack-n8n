@@ -26,6 +26,7 @@ See the [n8n community nodes installation guide](https://docs.n8n.io/integration
 | **Push Notification** | Get Channels · Send (to channels, groups, roles, departments) · Send to Profile |
 | **Booking** | Approve · Create · Delete · Get History · Get Many |
 | **Booking Resource** | Get · Get Many |
+| **Calendar** | Create · Delete · Get · Get iCal Feed URL · Get Many · Refresh From iCal · Update |
 | **Custom GraphQL** | Execute Query (any query or mutation of the API) |
 
 ### Appack (3rd-Party) Trigger (polling)

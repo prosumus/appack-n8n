@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- New resource **Calendar**: create, update, delete, get, list, iCal feed URL, refresh from iCal
+
 ## 0.2.0
 
 - **Breaking:** renamed the nodes to make clear that this is a third-party package.
