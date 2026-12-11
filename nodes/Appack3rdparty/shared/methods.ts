@@ -6,6 +6,7 @@ import type {
 } from 'n8n-workflow';
 import { LIST_CALENDARS } from '../resources/calendar/queries';
 import { GET_CHAT_CHANNELS } from '../resources/chatChannel/queries';
+import { LIST_GROUPS } from '../resources/group/queries';
 import { appackGraphql } from './transport';
 import { FIND_BOOKING_RESOURCES, LIST_COMPONENT_REFERENCES, LIST_PUSH_CHANNELS } from './queries';
 
@@ -91,5 +92,16 @@ export async function getChatChannels(
 		name: c.label as string,
 		value: c.id as string,
 		description: c.description as string | undefined,
+	}));
+}
+
+export async function getGroups(this: ILoadOptionsFunctions): Promise<INodePropertyOptions[]> {
+	const data = await appackGraphql.call(this, LIST_GROUPS, { listedGroupsOnly: false });
+	const groups = (data.listGroups ?? []) as IDataObject[];
+
+	return groups.map((g) => ({
+		name: g.name as string,
+		value: g.id as string,
+		description: g.description as string | undefined,
 	}));
 }

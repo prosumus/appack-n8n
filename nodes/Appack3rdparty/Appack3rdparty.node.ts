@@ -18,11 +18,13 @@ import {
 import { chatChannelDescription, executeChatChannel } from './resources/chatChannel';
 import { chatMessageDescription, executeChatMessage } from './resources/chatMessage';
 import { customGraphqlDescription, executeCustomGraphql } from './resources/customGraphql';
+import { executeGroup, groupDescription } from './resources/group';
 import { executePushNotification, pushNotificationDescription } from './resources/pushNotification';
 import { executeUserProfile, userProfileDescription } from './resources/userProfile';
 import {
 	getCalendars,
 	getChatChannels,
+	getGroups,
 	getPushChannels,
 	searchBookingResources,
 	searchComponents,
@@ -45,6 +47,7 @@ const handlers: Record<string, ResourceHandler> = {
 	chatChannel: executeChatChannel,
 	chatMessage: executeChatMessage,
 	customGraphql: executeCustomGraphql,
+	group: executeGroup,
 };
 
 /**
@@ -81,6 +84,7 @@ export class Appack3rdparty implements INodeType {
 					{ name: 'Chat Channel', value: 'chatChannel' },
 					{ name: 'Chat Message', value: 'chatMessage' },
 					{ name: 'Custom GraphQL', value: 'customGraphql' },
+					{ name: 'Group', value: 'group' },
 					{ name: 'Push Notification', value: 'pushNotification' },
 					{ name: 'User Profile', value: 'userProfile' },
 				],
@@ -95,13 +99,14 @@ export class Appack3rdparty implements INodeType {
 			...calendarEventRegistrationDescription,
 			...chatChannelDescription,
 			...chatMessageDescription,
+			...groupDescription,
 			...customGraphqlDescription,
 		],
 	};
 
 	methods = {
 		listSearch: { searchComponents, searchBookingResources },
-		loadOptions: { getCalendars, getChatChannels, getPushChannels },
+		loadOptions: { getCalendars, getChatChannels, getGroups, getPushChannels },
 	};
 
 	async execute(this: IExecuteFunctions): Promise<INodeExecutionData[][]> {
