@@ -6,6 +6,7 @@
 - New resources **Calendar Event** (create incl. series, update, delete, get, search) and **Calendar Event Registration** (register, approve, reject, cancel, list)
 - Trigger: new event **New Event Registration**
 - New resources **Chat Channel** (create, update, delete, get, list) and **Chat Message** (send, update, delete, get, list, search, pinned)
+- New resource **Group**: create, update, delete, get, list, add/remove members, promote/demote leaders, access requests
 
 ## 0.2.0
 
