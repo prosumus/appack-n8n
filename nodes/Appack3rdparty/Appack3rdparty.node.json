@@ -7,8 +7,6 @@
 		"credentialDocumentation": [
 			{ "url": "https://github.com/prosumus/appack-n8n?tab=readme-ov-file#credentials" }
 		],
-		"primaryDocumentation": [
-			{ "url": "https://github.com/prosumus/appack-n8n?tab=readme-ov-file" }
-		]
+		"primaryDocumentation": [{ "url": "https://github.com/prosumus/appack-n8n?tab=readme-ov-file" }]
 	}
 }

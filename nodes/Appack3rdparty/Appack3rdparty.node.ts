@@ -20,12 +20,15 @@ import { chatMessageDescription, executeChatMessage } from './resources/chatMess
 import { customGraphqlDescription, executeCustomGraphql } from './resources/customGraphql';
 import { executeGroup, groupDescription } from './resources/group';
 import { executePushNotification, pushNotificationDescription } from './resources/pushNotification';
+import { executeTask, taskDescription } from './resources/task';
+import { executeTaskPool, taskPoolDescription } from './resources/taskPool';
 import { executeUserProfile, userProfileDescription } from './resources/userProfile';
 import {
 	getCalendars,
 	getChatChannels,
 	getGroups,
 	getPushChannels,
+	getTaskPools,
 	searchBookingResources,
 	searchComponents,
 } from './shared/methods';
@@ -48,6 +51,8 @@ const handlers: Record<string, ResourceHandler> = {
 	chatMessage: executeChatMessage,
 	customGraphql: executeCustomGraphql,
 	group: executeGroup,
+	task: executeTask,
+	taskPool: executeTaskPool,
 };
 
 /**
@@ -86,6 +91,8 @@ export class Appack3rdparty implements INodeType {
 					{ name: 'Custom GraphQL', value: 'customGraphql' },
 					{ name: 'Group', value: 'group' },
 					{ name: 'Push Notification', value: 'pushNotification' },
+					{ name: 'Task', value: 'task' },
+					{ name: 'Task Pool', value: 'taskPool' },
 					{ name: 'User Profile', value: 'userProfile' },
 				],
 				default: 'userProfile',
@@ -100,13 +107,15 @@ export class Appack3rdparty implements INodeType {
 			...chatChannelDescription,
 			...chatMessageDescription,
 			...groupDescription,
+			...taskPoolDescription,
+			...taskDescription,
 			...customGraphqlDescription,
 		],
 	};
 
 	methods = {
 		listSearch: { searchComponents, searchBookingResources },
-		loadOptions: { getCalendars, getChatChannels, getGroups, getPushChannels },
+		loadOptions: { getCalendars, getChatChannels, getGroups, getPushChannels, getTaskPools },
 	};
 
 	async execute(this: IExecuteFunctions): Promise<INodeExecutionData[][]> {

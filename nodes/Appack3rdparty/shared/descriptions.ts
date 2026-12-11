@@ -102,3 +102,14 @@ export const groupSelect: INodeProperties = {
 	description:
 		'Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>',
 };
+
+export const taskPoolSelect: INodeProperties = {
+	displayName: 'Task Pool Name or ID',
+	name: 'taskPoolId',
+	type: 'options',
+	typeOptions: { loadOptionsMethod: 'getTaskPools' },
+	required: true,
+	default: '',
+	description:
+		'Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>',
+};

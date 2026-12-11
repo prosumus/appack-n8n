@@ -8,6 +8,7 @@
 - New resources **Chat Channel** (create, update, delete, get, list) and **Chat Message** (send, update, delete, get, list, search, pinned)
 - New resource **Group**: create, update, delete, get, list, add/remove members, promote/demote leaders, access requests
 - **Push Notification**: new operations Get Many, Update (scheduled notifications), Delete, Send to Event Attendees. The schedule date is now sent in ISO format.
+- New resources **Task Pool** (create, update, delete, get, list, archive, team members) and **Task** (create, update, delete, get, list, archive, move, comments)
 
 ## 0.2.0
 
