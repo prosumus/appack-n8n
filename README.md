@@ -29,6 +29,8 @@ See the [n8n community nodes installation guide](https://docs.n8n.io/integration
 | **Calendar** | Create · Delete · Get · Get iCal Feed URL · Get Many · Refresh From iCal · Update |
 | **Calendar Event** | Create (single event or series via RRULE) · Delete · Get · Get Many (search, date range) · Update |
 | **Calendar Event Registration** | Approve · Cancel · Create (register attendees as admin) · Get Many · Get Many in Period · Reject |
+| **Chat Channel** | Create · Delete · Get · Get Many · Update |
+| **Chat Message** | Delete · Get · Get Many · Get Pinned · Search · Send · Update |
 | **Custom GraphQL** | Execute Query (any query or mutation of the API) |
 
 ### Appack (3rd-Party) Trigger (polling)

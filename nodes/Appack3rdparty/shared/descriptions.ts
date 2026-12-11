@@ -78,3 +78,15 @@ export const calendarSelect: INodeProperties = {
 	description:
 		'Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>',
 };
+
+/** A chat channel created in the CMS, chosen from a list. */
+export const chatChannelSelect: INodeProperties = {
+	displayName: 'Channel Name or ID',
+	name: 'channelId',
+	type: 'options',
+	typeOptions: { loadOptionsMethod: 'getChatChannels' },
+	required: true,
+	default: '',
+	description:
+		'Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>',
+};
