@@ -23,7 +23,7 @@ See the [n8n community nodes installation guide](https://docs.n8n.io/integration
 | Resource | Operations |
 |---|---|
 | **User Profile** | Create · Delete · Get · Get Changed Since · Get Many (search) · Update |
-| **Push Notification** | Get Channels · Send (to channels, groups, roles, departments) · Send to Profile |
+| **Push Notification** | Delete · Get Channels · Get Many (scheduled, sent, in progress) · Send (to channels, groups, roles, departments) · Send to Event Attendees · Send to Profile · Update (scheduled) |
 | **Booking** | Approve · Create · Delete · Get History · Get Many |
 | **Booking Resource** | Get · Get Many |
 | **Calendar** | Create · Delete · Get · Get iCal Feed URL · Get Many · Refresh From iCal · Update |
