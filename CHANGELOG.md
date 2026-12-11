@@ -4,8 +4,8 @@
 
 - **Breaking:** renamed the nodes to make clear that this is a third-party package.
   Workflows built with 0.1.0 must replace their appack nodes.
-  - `Appack` → **Appack (3rd-party)** (node type `appack3rdparty`)
-  - `Appack Trigger` → **Appack (3rd-party) Trigger** (node type `appack3rdpartyTrigger`)
+  - `Appack` → **Appack (3rd-Party)** (node type `appack3rdparty`)
+  - `Appack Trigger` → **Appack (3rd-Party) Trigger** (node type `appack3rdpartyTrigger`)
 - Credential renamed to **Appack (3rd-Party) API**. Its internal name `appackApi` is unchanged, so saved credentials keep working.
 
 ## 0.1.0

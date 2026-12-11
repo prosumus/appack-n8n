@@ -18,7 +18,7 @@ See the [n8n community nodes installation guide](https://docs.n8n.io/integration
 
 ## Nodes
 
-### Appack (3rd-party)
+### Appack (3rd-Party)
 
 | Resource | Operations |
 |---|---|
@@ -28,7 +28,7 @@ See the [n8n community nodes installation guide](https://docs.n8n.io/integration
 | **Booking Resource** | Get · Get Many |
 | **Custom GraphQL** | Execute Query (any query or mutation of the API) |
 
-### Appack (3rd-party) Trigger (polling)
+### Appack (3rd-Party) Trigger (polling)
 
 appack has no webhooks, so the trigger polls the API:
 

@@ -35,14 +35,14 @@ const handlers: Record<string, ResourceHandler> = {
  */
 export class Appack3rdparty implements INodeType {
 	description: INodeTypeDescription = {
-		displayName: 'Appack (3rd-party)',
+		displayName: 'Appack (3rd-Party)',
 		name: 'appack3rdparty',
 		icon: { light: 'file:appack.svg', dark: 'file:appack.dark.svg' },
 		group: ['transform'],
 		version: 1,
 		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
 		description: 'Consume the appack API (user profiles, push notifications, bookings)',
-		defaults: { name: 'Appack (3rd-party)' },
+		defaults: { name: 'Appack (3rd-Party)' },
 		usableAsTool: true,
 		inputs: [NodeConnectionTypes.Main],
 		outputs: [NodeConnectionTypes.Main],

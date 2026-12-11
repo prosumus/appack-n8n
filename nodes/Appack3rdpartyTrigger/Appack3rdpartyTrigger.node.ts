@@ -17,14 +17,14 @@ import { appackGraphql } from '../Appack3rdparty/shared/transport';
  */
 export class Appack3rdpartyTrigger implements INodeType {
 	description: INodeTypeDescription = {
-		displayName: 'Appack (3rd-party) Trigger',
+		displayName: 'Appack (3rd-Party) Trigger',
 		name: 'appack3rdpartyTrigger',
 		icon: { light: 'file:appack.svg', dark: 'file:appack.dark.svg' },
 		group: ['trigger'],
 		version: 1,
 		subtitle: '={{$parameter["event"]}}',
 		description: 'Starts the workflow when user profiles or bookings change in appack',
-		defaults: { name: 'Appack (3rd-party) Trigger' },
+		defaults: { name: 'Appack (3rd-Party) Trigger' },
 		polling: true,
 		inputs: [],
 		outputs: [NodeConnectionTypes.Main],
