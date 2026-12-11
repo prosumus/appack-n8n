@@ -10,6 +10,11 @@ import { NodeApiError, NodeConnectionTypes, NodeOperationError } from 'n8n-workf
 import { bookingDescription, executeBooking } from './resources/booking';
 import { bookingResourceDescription, executeBookingResource } from './resources/bookingResource';
 import { calendarDescription, executeCalendar } from './resources/calendar';
+import { calendarEventDescription, executeCalendarEvent } from './resources/calendarEvent';
+import {
+	calendarEventRegistrationDescription,
+	executeCalendarEventRegistration,
+} from './resources/calendarEventRegistration';
 import { customGraphqlDescription, executeCustomGraphql } from './resources/customGraphql';
 import { executePushNotification, pushNotificationDescription } from './resources/pushNotification';
 import { executeUserProfile, userProfileDescription } from './resources/userProfile';
@@ -32,6 +37,8 @@ const handlers: Record<string, ResourceHandler> = {
 	booking: executeBooking,
 	bookingResource: executeBookingResource,
 	calendar: executeCalendar,
+	calendarEvent: executeCalendarEvent,
+	calendarEventRegistration: executeCalendarEventRegistration,
 	customGraphql: executeCustomGraphql,
 };
 
@@ -64,6 +71,8 @@ export class Appack3rdparty implements INodeType {
 					{ name: 'Booking', value: 'booking' },
 					{ name: 'Booking Resource', value: 'bookingResource' },
 					{ name: 'Calendar', value: 'calendar' },
+					{ name: 'Calendar Event', value: 'calendarEvent' },
+					{ name: 'Calendar Event Registration', value: 'calendarEventRegistration' },
 					{ name: 'Custom GraphQL', value: 'customGraphql' },
 					{ name: 'Push Notification', value: 'pushNotification' },
 					{ name: 'User Profile', value: 'userProfile' },
@@ -75,6 +84,8 @@ export class Appack3rdparty implements INodeType {
 			...bookingDescription,
 			...bookingResourceDescription,
 			...calendarDescription,
+			...calendarEventDescription,
+			...calendarEventRegistrationDescription,
 			...customGraphqlDescription,
 		],
 	};

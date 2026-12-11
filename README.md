@@ -27,6 +27,8 @@ See the [n8n community nodes installation guide](https://docs.n8n.io/integration
 | **Booking** | Approve · Create · Delete · Get History · Get Many |
 | **Booking Resource** | Get · Get Many |
 | **Calendar** | Create · Delete · Get · Get iCal Feed URL · Get Many · Refresh From iCal · Update |
+| **Calendar Event** | Create (single event or series via RRULE) · Delete · Get · Get Many (search, date range) · Update |
+| **Calendar Event Registration** | Approve · Cancel · Create (register attendees as admin) · Get Many · Get Many in Period · Reject |
 | **Custom GraphQL** | Execute Query (any query or mutation of the API) |
 
 ### Appack (3rd-Party) Trigger (polling)
@@ -35,6 +37,7 @@ appack has no webhooks, so the trigger polls the API:
 
 - **User Profile Changed**, based on `findUserProfilesModifiedSince`
 - **New Booking**, based on `findBookings` filtered by `creationDate`
+- **New Event Registration**, based on `listCalendarEventRegistrationsInPeriod`
 
 ## Credentials
 

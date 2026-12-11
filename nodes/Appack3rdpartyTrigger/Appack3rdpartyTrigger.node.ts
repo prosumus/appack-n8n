@@ -6,8 +6,9 @@ import type {
 	IPollFunctions,
 } from 'n8n-workflow';
 import { NodeConnectionTypes } from 'n8n-workflow';
-import { bookingComponentSelect } from '../Appack3rdparty/shared/descriptions';
-import { searchComponents } from '../Appack3rdparty/shared/methods';
+import { LIST_CALENDAR_EVENT_REGISTRATIONS_IN_PERIOD } from '../Appack3rdparty/resources/calendarEventRegistration/queries';
+import { bookingComponentSelect, calendarSelect } from '../Appack3rdparty/shared/descriptions';
+import { getCalendars, searchComponents } from '../Appack3rdparty/shared/methods';
 import { FIND_BOOKINGS, FIND_USER_PROFILES_MODIFIED_SINCE } from '../Appack3rdparty/shared/queries';
 import { appackGraphql } from '../Appack3rdparty/shared/transport';
 
@@ -23,7 +24,7 @@ export class Appack3rdpartyTrigger implements INodeType {
 		group: ['trigger'],
 		version: 1,
 		subtitle: '={{$parameter["event"]}}',
-		description: 'Starts the workflow when user profiles or bookings change in appack',
+		description: 'Starts the workflow when something changes in appack',
 		defaults: { name: 'Appack (3rd-Party) Trigger' },
 		polling: true,
 		inputs: [],
@@ -38,6 +39,11 @@ export class Appack3rdpartyTrigger implements INodeType {
 				options: [
 					{ name: 'New Booking', value: 'newBooking', description: 'A booking was created' },
 					{
+						name: 'New Event Registration',
+						value: 'newEventRegistration',
+						description: 'Someone registered for a calendar event',
+					},
+					{
 						name: 'User Profile Changed',
 						value: 'userProfileChanged',
 						description: 'A user profile was created or updated',
@@ -49,11 +55,19 @@ export class Appack3rdpartyTrigger implements INodeType {
 				...bookingComponentSelect,
 				displayOptions: { show: { event: ['newBooking'] } },
 			},
+			{
+				...calendarSelect,
+				required: false,
+				description:
+					'Only registrations for events of this calendar. Leave empty for all calendars.',
+				displayOptions: { show: { event: ['newEventRegistration'] } },
+			},
 		],
 	};
 
 	methods = {
 		listSearch: { searchComponents },
+		loadOptions: { getCalendars },
 	};
 
 	async poll(this: IPollFunctions): Promise<INodeExecutionData[][] | null> {
@@ -85,6 +99,20 @@ export class Appack3rdpartyTrigger implements INodeType {
 			const sinceMs = Date.parse(since);
 			items = bookings.filter(
 				(b) => typeof b.creationDate === 'string' && Date.parse(b.creationDate) > sinceMs,
+			);
+		}
+
+		if (event === 'newEventRegistration') {
+			const calendarId = this.getNodeParameter('calendarId', '') as string;
+			const data = await appackGraphql.call(this, LIST_CALENDAR_EVENT_REGISTRATIONS_IN_PERIOD, {
+				range: { from: since, to: now },
+				...(calendarId ? { calendarId } : {}),
+			});
+			const registrations = (data.listCalendarEventRegistrationsInPeriod ?? []) as IDataObject[];
+			// the range includes both ends: skip registrations at exactly the last poll time
+			const sinceMs = Date.parse(since);
+			items = registrations.filter(
+				(r) => typeof r.creationDate !== 'string' || Date.parse(r.creationDate) > sinceMs,
 			);
 		}
 

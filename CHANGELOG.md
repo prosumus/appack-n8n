@@ -3,6 +3,8 @@
 ## Unreleased
 
 - New resource **Calendar**: create, update, delete, get, list, iCal feed URL, refresh from iCal
+- New resources **Calendar Event** (create incl. series, update, delete, get, search) and **Calendar Event Registration** (register, approve, reject, cancel, list)
+- Trigger: new event **New Event Registration**
 
 ## 0.2.0
 
