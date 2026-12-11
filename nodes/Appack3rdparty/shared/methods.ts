@@ -7,6 +7,7 @@ import type {
 import { LIST_CALENDARS } from '../resources/calendar/queries';
 import { GET_CHAT_CHANNELS } from '../resources/chatChannel/queries';
 import { LIST_GROUPS } from '../resources/group/queries';
+import { MY_TASK_POOLS } from '../resources/taskPool/queries';
 import { appackGraphql } from './transport';
 import { FIND_BOOKING_RESOURCES, LIST_COMPONENT_REFERENCES, LIST_PUSH_CHANNELS } from './queries';
 
@@ -103,5 +104,16 @@ export async function getGroups(this: ILoadOptionsFunctions): Promise<INodePrope
 		name: g.name as string,
 		value: g.id as string,
 		description: g.description as string | undefined,
+	}));
+}
+
+export async function getTaskPools(this: ILoadOptionsFunctions): Promise<INodePropertyOptions[]> {
+	const data = await appackGraphql.call(this, MY_TASK_POOLS);
+	const pools = (data.myTaskPools ?? []) as IDataObject[];
+
+	return pools.map((p) => ({
+		name: p.title as string,
+		value: p.id as string,
+		description: (p.description as string) || undefined,
 	}));
 }

@@ -33,6 +33,8 @@ See the [n8n community nodes installation guide](https://docs.n8n.io/integration
 | **Chat Message** | Delete · Get · Get Many · Get Pinned · Search · Send · Update |
 | **Custom GraphQL** | Execute Query (any query or mutation of the API) |
 | **Group** | Add Member · Answer Access Request · Create · Delete · Demote Leaders · Get · Get Access Requests · Get Many · Promote to Leaders · Remove Member · Update |
+| **Task** | Add Comment · Archive · Create · Delete · Get · Get Comments · Get Many (by task pools, filter by status/assignee) · Move · Unarchive · Update |
+| **Task Pool** | Add Team Member · Archive · Create · Delete · Get · Get Many · Remove Team Member · Unarchive · Update |
 
 ### Appack (3rd-Party) Trigger (polling)
 
