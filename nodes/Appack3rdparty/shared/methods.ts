@@ -4,6 +4,7 @@ import type {
 	INodeListSearchResult,
 	INodePropertyOptions,
 } from 'n8n-workflow';
+import { LIST_CALENDARS } from '../resources/calendar/queries';
 import { appackGraphql } from './transport';
 import { FIND_BOOKING_RESOURCES, LIST_COMPONENT_REFERENCES, LIST_PUSH_CHANNELS } from './queries';
 
@@ -63,6 +64,17 @@ export async function getPushChannels(
 
 	return channels.map((c) => ({
 		name: c.name as string,
+		value: c.id as string,
+		description: c.description as string | undefined,
+	}));
+}
+
+export async function getCalendars(this: ILoadOptionsFunctions): Promise<INodePropertyOptions[]> {
+	const data = await appackGraphql.call(this, LIST_CALENDARS);
+	const calendars = (data.listCalendars ?? []) as IDataObject[];
+
+	return calendars.map((c) => ({
+		name: c.title as string,
 		value: c.id as string,
 		description: c.description as string | undefined,
 	}));

@@ -66,3 +66,15 @@ export const returnAllOption = (show: Record<string, string[]>): INodeProperties
 		description: 'Max number of results to return',
 	},
 ];
+
+/** A calendar of the app, chosen from a list. */
+export const calendarSelect: INodeProperties = {
+	displayName: 'Calendar Name or ID',
+	name: 'calendarId',
+	type: 'options',
+	typeOptions: { loadOptionsMethod: 'getCalendars' },
+	required: true,
+	default: '',
+	description:
+		'Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>',
+};
