@@ -38,7 +38,7 @@ appack has no webhooks, so the trigger polls the API:
 ## Credentials
 
 1. In the appack CMS go to **Settings → Developer → Show token** and copy the API token.
-2. In n8n create an **Appack API** credential and paste the token.
+2. In n8n create an **Appack (3rd-Party) API** credential and paste the token.
 
 The node exchanges the long-lived API token for a 1-hour access token (`getToken`) and refreshes it automatically when a request returns HTTP 401.
 

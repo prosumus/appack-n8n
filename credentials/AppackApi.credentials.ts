@@ -18,7 +18,7 @@ import type {
 export class AppackApi implements ICredentialType {
 	name = 'appackApi';
 
-	displayName = 'Appack API';
+	displayName = 'Appack (3rd-Party) API';
 
 	icon = {
 		light: 'file:../nodes/Appack3rdparty/appack.svg',
