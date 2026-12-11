@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.0
 
 - New resource **Calendar**: create, update, delete, get, list, iCal feed URL, refresh from iCal
 - New resources **Calendar Event** (create incl. series, update, delete, get, search) and **Calendar Event Registration** (register, approve, reject, cancel, list)
