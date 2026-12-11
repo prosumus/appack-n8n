@@ -33,16 +33,16 @@ const handlers: Record<string, ResourceHandler> = {
  * declarative `routing` style does not fit (request bodies are GraphQL documents,
  * errors arrive in an `errors` array with HTTP 200, paging needs `totalcount`).
  */
-export class Appack implements INodeType {
+export class Appack3rdparty implements INodeType {
 	description: INodeTypeDescription = {
-		displayName: 'Appack',
-		name: 'appack',
+		displayName: 'Appack (3rd-Party)',
+		name: 'appack3rdparty',
 		icon: { light: 'file:appack.svg', dark: 'file:appack.dark.svg' },
 		group: ['transform'],
 		version: 1,
 		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
 		description: 'Consume the appack API (user profiles, push notifications, bookings)',
-		defaults: { name: 'Appack' },
+		defaults: { name: 'Appack (3rd-Party)' },
 		usableAsTool: true,
 		inputs: [NodeConnectionTypes.Main],
 		outputs: [NodeConnectionTypes.Main],

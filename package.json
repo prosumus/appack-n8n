@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-appack-3rdparty",
-	"version": "0.1.0",
+	"version": "0.2.0",
 	"description": "Unofficial third-party n8n community nodes for the appack API (user profiles, push notifications, bookings)",
 	"license": "MIT",
 	"homepage": "https://github.com/prosumus/appack-n8n#readme",
@@ -39,8 +39,8 @@
 			"dist/credentials/AppackApi.credentials.js"
 		],
 		"nodes": [
-			"dist/nodes/Appack/Appack.node.js",
-			"dist/nodes/AppackTrigger/AppackTrigger.node.js"
+			"dist/nodes/Appack3rdparty/Appack3rdparty.node.js",
+			"dist/nodes/Appack3rdpartyTrigger/Appack3rdpartyTrigger.node.js"
 		]
 	},
 	"devDependencies": {

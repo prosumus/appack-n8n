@@ -6,25 +6,25 @@ import type {
 	IPollFunctions,
 } from 'n8n-workflow';
 import { NodeConnectionTypes } from 'n8n-workflow';
-import { bookingComponentSelect } from '../Appack/shared/descriptions';
-import { searchComponents } from '../Appack/shared/methods';
-import { FIND_BOOKINGS, FIND_USER_PROFILES_MODIFIED_SINCE } from '../Appack/shared/queries';
-import { appackGraphql } from '../Appack/shared/transport';
+import { bookingComponentSelect } from '../Appack3rdparty/shared/descriptions';
+import { searchComponents } from '../Appack3rdparty/shared/methods';
+import { FIND_BOOKINGS, FIND_USER_PROFILES_MODIFIED_SINCE } from '../Appack3rdparty/shared/queries';
+import { appackGraphql } from '../Appack3rdparty/shared/transport';
 
 /**
  * appack has no webhooks, so this trigger polls the API.
  * The time of the last poll is stored in the workflow's static data.
  */
-export class AppackTrigger implements INodeType {
+export class Appack3rdpartyTrigger implements INodeType {
 	description: INodeTypeDescription = {
-		displayName: 'Appack Trigger',
-		name: 'appackTrigger',
+		displayName: 'Appack (3rd-Party) Trigger',
+		name: 'appack3rdpartyTrigger',
 		icon: { light: 'file:appack.svg', dark: 'file:appack.dark.svg' },
 		group: ['trigger'],
 		version: 1,
 		subtitle: '={{$parameter["event"]}}',
 		description: 'Starts the workflow when user profiles or bookings change in appack',
-		defaults: { name: 'Appack Trigger' },
+		defaults: { name: 'Appack (3rd-Party) Trigger' },
 		polling: true,
 		inputs: [],
 		outputs: [NodeConnectionTypes.Main],

@@ -18,11 +18,11 @@ import type {
 export class AppackApi implements ICredentialType {
 	name = 'appackApi';
 
-	displayName = 'Appack API';
+	displayName = 'Appack (3rd-Party) API';
 
 	icon = {
-		light: 'file:../nodes/Appack/appack.svg',
-		dark: 'file:../nodes/Appack/appack.dark.svg',
+		light: 'file:../nodes/Appack3rdparty/appack.svg',
+		dark: 'file:../nodes/Appack3rdparty/appack.dark.svg',
 	} as const;
 
 	documentationUrl = 'https://developer.appack.de/dev-guide/1/Verwendung.html';

@@ -14,11 +14,11 @@ n8n-nodes-appack-3rdparty
 
 See the [n8n community nodes installation guide](https://docs.n8n.io/integrations/community-nodes/installation/).
 
-> **Status: scaffold / MVP (0.1.0).** Not yet tested against a live appack app. See [Open questions](#open-questions).
+> **Status: MVP (0.x).** Not yet tested against a live appack app. See [Open questions](#open-questions).
 
 ## Nodes
 
-### Appack
+### Appack (3rd-Party)
 
 | Resource | Operations |
 |---|---|
@@ -28,7 +28,7 @@ See the [n8n community nodes installation guide](https://docs.n8n.io/integration
 | **Booking Resource** | Get · Get Many |
 | **Custom GraphQL** | Execute Query (any query or mutation of the API) |
 
-### Appack Trigger (polling)
+### Appack (3rd-Party) Trigger (polling)
 
 appack has no webhooks, so the trigger polls the API:
 
@@ -38,7 +38,7 @@ appack has no webhooks, so the trigger polls the API:
 ## Credentials
 
 1. In the appack CMS go to **Settings → Developer → Show token** and copy the API token.
-2. In n8n create an **Appack API** credential and paste the token.
+2. In n8n create an **Appack (3rd-Party) API** credential and paste the token.
 
 The node exchanges the long-lived API token for a 1-hour access token (`getToken`) and refreshes it automatically when a request returns HTTP 401.
 
@@ -57,13 +57,13 @@ Structure:
 
 ```
 credentials/AppackApi.credentials.ts   API token → access token (preAuthentication)
-nodes/Appack/
-  Appack.node.ts                       resource/operation routing, execute()
+nodes/Appack3rdparty/
+  Appack3rdparty.node.ts                       resource/operation routing, execute()
   resources/<resource>/index.ts        UI properties + execute handler per resource
   shared/queries.ts                    GraphQL documents
   shared/transport.ts                  appackGraphql(), paging helper
   shared/methods.ts                    dropdowns (components, booking resources, push channels)
-nodes/AppackTrigger/AppackTrigger.node.ts
+nodes/Appack3rdpartyTrigger/Appack3rdpartyTrigger.node.ts
 ```
 
 To add an operation: add the GraphQL document to `shared/queries.ts`, add the option and fields to the resource's `index.ts`, and handle it in the resource's `execute…` function.
