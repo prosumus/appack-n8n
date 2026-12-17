@@ -79,10 +79,22 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 'lts/*'
-          cache: 'npm'
+
+      # Releases always run a clean npm ci, but reuse npm's download cache
+      # from CI (key without the package's own version, see ci.yml).
+      - name: Hash dependencies
+        id: deps
+        run: echo "hash=$(jq -S 'del(.version, .packages[""].version)' package-lock.json | sha256sum | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache npm downloads
+        uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: npm-${{ runner.os }}-${{ steps.deps.outputs.hash }}
+          restore-keys: npm-${{ runner.os }}-
 
       - name: Install dependencies
-        run: 'npm ci'
+        run: 'npm ci --prefer-offline --no-audit --no-fund'
 
       - name: Release
         # Publishes to npm with a provenance attestation (requires id-token: write above).
