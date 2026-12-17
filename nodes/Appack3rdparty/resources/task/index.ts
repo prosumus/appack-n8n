@@ -1,7 +1,11 @@
 import type { IDataObject, IExecuteFunctions, INodeProperties } from 'n8n-workflow';
 import { NodeOperationError } from 'n8n-workflow';
 import { taskPoolSelect } from '../../shared/descriptions';
-import { appackGraphql, compact } from '../../shared/transport';
+import {
+	appackGraphql,
+	appackGraphqlWithDescriptionFallback,
+	compact,
+} from '../../shared/transport';
 import { asList, commaList, toIso } from '../../shared/utils';
 import {
 	ADD_TASK_COMMENT,
@@ -277,7 +281,7 @@ export async function executeTask(
 			const taskPoolIds = this.getNodeParameter('taskPoolIds', i) as string[];
 			const archived = this.getNodeParameter('archived', i) as boolean;
 			const filters = this.getNodeParameter('filters', i) as IDataObject;
-			const data = await appackGraphql.call(
+			const data = await appackGraphqlWithDescriptionFallback.call(
 				this,
 				archived ? ARCHIVED_TASKS_BY_POOL_IDS : TASKS_BY_POOL_IDS,
 				{
@@ -296,7 +300,9 @@ export async function executeTask(
 			return tasks;
 		}
 		case 'get': {
-			const data = await appackGraphql.call(this, GET_TASK, { taskId: taskId() });
+			const data = await appackGraphqlWithDescriptionFallback.call(this, GET_TASK, {
+				taskId: taskId(),
+			});
 			return data.task as IDataObject;
 		}
 		case 'create': {
@@ -312,9 +318,9 @@ export async function executeTask(
 		}
 		case 'update': {
 			const id = taskId();
-			const current = (await appackGraphql.call(this, GET_TASK, { taskId: id })).task as
-				| IDataObject
-				| undefined;
+			const current = (
+				await appackGraphqlWithDescriptionFallback.call(this, GET_TASK, { taskId: id })
+			).task as IDataObject | undefined;
 			if (!current)
 				throw new NodeOperationError(this.getNode(), `Task "${id}" not found`, { itemIndex: i });
 			const input = {

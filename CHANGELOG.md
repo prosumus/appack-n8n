@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.2
+
+- **Task**: same fix as for task pools in 0.3.1. Get Many and Get retry without the description when a task has none (the appack API declares `description` as non-null but returns null). Create, update, archive, move and comment no longer return `description`; before, Create reported an error although the task had been created.
+
 ## 0.3.1
 
 - **Task Pool**: Get Many, Get and the task pool list no longer fail when a pool has no description (the appack API declares `description` as non-null but returns null). The node then retries without the description. Create, update, archive and team member operations no longer return `description`.
