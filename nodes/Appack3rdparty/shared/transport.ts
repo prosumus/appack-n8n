@@ -23,16 +23,26 @@ export async function appackGraphql(
 	query: string,
 	variables: IDataObject = {},
 ): Promise<IDataObject> {
+	return dataOrThrow.call(this, await sendGraphql.call(this, query, variables));
+}
+
+async function sendGraphql(
+	this: AppackContext,
+	query: string,
+	variables: IDataObject,
+): Promise<GraphqlResponse> {
 	const credentials = await this.getCredentials('appackApi');
 
-	const response = (await this.helpers.httpRequestWithAuthentication.call(this, 'appackApi', {
+	return (await this.helpers.httpRequestWithAuthentication.call(this, 'appackApi', {
 		method: 'POST',
 		url: credentials.endpoint as string,
 		headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
 		body: { query, variables },
 		json: true,
 	})) as GraphqlResponse;
+}
 
+function dataOrThrow(this: AppackContext, response: GraphqlResponse): IDataObject {
 	if (response.errors?.length) {
 		throw new NodeApiError(this.getNode(), response as unknown as JsonObject, {
 			message: response.errors.map((e) => e.message).join('; '),
@@ -40,6 +50,31 @@ export async function appackGraphql(
 	}
 
 	return response.data ?? {};
+}
+
+/**
+ * GraphQL error of the appack API when a field declared as non-null `String!` is null,
+ * e.g. "The field at path '/myTaskPools[0]/description' was declared as a non null type, …".
+ */
+const NULL_DESCRIPTION_ERROR = /\/description' was declared as a non null type/;
+
+/**
+ * Runs a read query that asks for `description`. If the API fails because a description
+ * is null although its schema declares it as non-null, runs the same query without it.
+ * Use this only for queries, never for mutations: a mutation must not run twice.
+ */
+export async function appackGraphqlWithDescriptionFallback(
+	this: AppackContext,
+	query: { withDescription: string; withoutDescription: string },
+	variables: IDataObject = {},
+): Promise<IDataObject> {
+	const response = await sendGraphql.call(this, query.withDescription, variables);
+	const nullDescription =
+		!!response.errors?.length &&
+		response.errors.every((e) => NULL_DESCRIPTION_ERROR.test(e.message));
+	if (nullDescription) return await appackGraphql.call(this, query.withoutDescription, variables);
+
+	return dataOrThrow.call(this, response);
 }
 
 /**
