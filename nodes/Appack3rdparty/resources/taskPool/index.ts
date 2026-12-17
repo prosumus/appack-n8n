@@ -1,7 +1,11 @@
 import type { IDataObject, IExecuteFunctions, INodeProperties } from 'n8n-workflow';
 import { NodeOperationError } from 'n8n-workflow';
 import { taskPoolSelect } from '../../shared/descriptions';
-import { appackGraphql, compact } from '../../shared/transport';
+import {
+	appackGraphql,
+	appackGraphqlWithDescriptionFallback,
+	compact,
+} from '../../shared/transport';
 import { asList, commaList } from '../../shared/utils';
 import {
 	ADD_TASK_POOL_TEAM_MEMBER,
@@ -156,7 +160,11 @@ export async function executeTaskPool(
 	const taskPoolId = () => this.getNodeParameter('taskPoolId', i) as string;
 	const getPool = async (id: string) => {
 		const pools = asList(
-			(await appackGraphql.call(this, TASK_POOLS_BY_IDS, { taskPoolIds: [id] })).taskPoolsByIds,
+			(
+				await appackGraphqlWithDescriptionFallback.call(this, TASK_POOLS_BY_IDS, {
+					taskPoolIds: [id],
+				})
+			).taskPoolsByIds,
 		);
 		if (!pools.length)
 			throw new NodeOperationError(this.getNode(), `Task pool "${id}" not found`, { itemIndex: i });
@@ -166,7 +174,7 @@ export async function executeTaskPool(
 	switch (operation) {
 		case 'getAll': {
 			const archived = this.getNodeParameter('archived', i) as boolean;
-			const data = await appackGraphql.call(
+			const data = await appackGraphqlWithDescriptionFallback.call(
 				this,
 				archived ? MY_ARCHIVED_TASK_POOLS : MY_TASK_POOLS,
 			);
