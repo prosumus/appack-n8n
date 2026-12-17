@@ -86,6 +86,22 @@ project _may_ contain example nodes and/or credentials that need to be
   CHANGELOG.md** in the root of the repository
 - Read `.agents/workflow.md` for more info
 
+## Versioning and releases
+
+- Every PR that changes what the published package does (nodes, credentials,
+  behaviour, fixes) also bumps the version in the same PR: `npm version
+  <x.y.z> --no-git-tag-version` (updates `package.json` and
+  `package-lock.json`) and a matching `## <x.y.z>` section in CHANGELOG.md.
+  Use a patch version for fixes, a minor version for new features. Do not
+  leave changes under "Unreleased" and do not open a separate version PR.
+- Changes that do not affect the package (CI, docs only, dev tooling) need
+  no version bump.
+- The publish workflow takes the version from `package.json`, not from the
+  release tag. Create the GitHub release only after the PR with the new
+  version is merged into `main`; a release created earlier publishes the old
+  version and fails ("cannot publish over the previously published
+  versions").
+
 ## Context-specific docs
 
 Load these before working on the relevant area:
