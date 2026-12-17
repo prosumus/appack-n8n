@@ -19,13 +19,37 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Set up Node.js
+        id: node
         uses: actions/setup-node@v4
         with:
           node-version: 'lts/*'
-          cache: 'npm'
+
+      # Cache key from package-lock.json without the package's own version, so
+      # that a version bump does not invalidate the cache.
+      - name: Hash dependencies
+        id: deps
+        run: echo "hash=$(jq -S 'del(.version, .packages[""].version)' package-lock.json | sha256sum | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+
+      # node_modules for exactly these dependencies: on a hit, npm ci is skipped.
+      - name: Cache node_modules
+        id: node-modules
+        uses: actions/cache@v4
+        with:
+          path: node_modules
+          key: node-modules-${{ runner.os }}-node${{ steps.node.outputs.node-version }}-${{ steps.deps.outputs.hash }}
+
+      # npm's download cache, also restored from older dependency sets.
+      - name: Cache npm downloads
+        if: steps.node-modules.outputs.cache-hit != 'true'
+        uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: npm-${{ runner.os }}-${{ steps.deps.outputs.hash }}
+          restore-keys: npm-${{ runner.os }}-
 
       - name: Install dependencies
-        run: 'npm ci'
+        if: steps.node-modules.outputs.cache-hit != 'true'
+        run: 'npm ci --prefer-offline --no-audit --no-fund'
 
       - name: Run lint
         run: 'npm run lint'
