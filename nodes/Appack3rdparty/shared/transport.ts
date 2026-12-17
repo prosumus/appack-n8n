@@ -58,6 +58,23 @@ function dataOrThrow(this: AppackContext, response: GraphqlResponse): IDataObjec
  */
 const NULL_DESCRIPTION_ERROR = /\/description' was declared as a non null type/;
 
+/** A read query with `description` (first try) and without it (fallback). */
+export interface DescriptionFallbackQuery {
+	withDescription: string;
+	withoutDescription: string;
+}
+
+/**
+ * Builds a `DescriptionFallbackQuery` from a query template; `fields` must not contain
+ * `description`, it is added for the first try.
+ */
+export function descriptionFallbackQuery(
+	build: (fields: string) => string,
+	fields: string,
+): DescriptionFallbackQuery {
+	return { withDescription: build(`description ${fields}`), withoutDescription: build(fields) };
+}
+
 /**
  * Runs a read query that asks for `description`. If the API fails because a description
  * is null although its schema declares it as non-null, runs the same query without it.
@@ -65,7 +82,7 @@ const NULL_DESCRIPTION_ERROR = /\/description' was declared as a non null type/;
  */
 export async function appackGraphqlWithDescriptionFallback(
 	this: AppackContext,
-	query: { withDescription: string; withoutDescription: string },
+	query: DescriptionFallbackQuery,
 	variables: IDataObject = {},
 ): Promise<IDataObject> {
 	const response = await sendGraphql.call(this, query.withDescription, variables);

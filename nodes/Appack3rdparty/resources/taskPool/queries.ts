@@ -1,8 +1,10 @@
+import { descriptionFallbackQuery } from '../../shared/transport';
+
 /**
  * Fields of a task pool, without `description`: the appack API declares it as non-null
  * `String!`, but returns null for pools without a description. GraphQL then drops the whole
  * result with an error, so mutations never ask for it (they would fail after the change
- * was made). Read queries ask for it first and retry without it (see `withDescription`).
+ * was made). Read queries ask for it first and retry without it (see `descriptionFallbackQuery`).
  */
 export const TASK_POOL_FIELDS = `
 	id title archived archivedAt canWrite canAdminister visibleGroupIds
@@ -12,35 +14,25 @@ export const TASK_POOL_FIELDS = `
 	tags { id name color }
 `;
 
-/** A read query with `description` (first try) and without it (fallback). */
-export interface TaskPoolReadQuery {
-	withDescription: string;
-	withoutDescription: string;
-}
-
-function readQuery(build: (fields: string) => string): TaskPoolReadQuery {
-	return {
-		withDescription: build(`description ${TASK_POOL_FIELDS}`),
-		withoutDescription: build(TASK_POOL_FIELDS),
-	};
-}
-
-export const MY_TASK_POOLS = readQuery(
+export const MY_TASK_POOLS = descriptionFallbackQuery(
 	(fields) => `query {
 	myTaskPools { ${fields} }
 }`,
+	TASK_POOL_FIELDS,
 );
 
-export const MY_ARCHIVED_TASK_POOLS = readQuery(
+export const MY_ARCHIVED_TASK_POOLS = descriptionFallbackQuery(
 	(fields) => `query {
 	myArchivedTaskPools { ${fields} }
 }`,
+	TASK_POOL_FIELDS,
 );
 
-export const TASK_POOLS_BY_IDS = readQuery(
+export const TASK_POOLS_BY_IDS = descriptionFallbackQuery(
 	(fields) => `query ($taskPoolIds: [ID!]!) {
 	taskPoolsByIds(taskPoolIds: $taskPoolIds) { ${fields} }
 }`,
+	TASK_POOL_FIELDS,
 );
 
 export const CREATE_TASK_POOL = `mutation ($contextId: ID!, $input: TaskPoolInput!) {
